@@ -41,7 +41,7 @@ function App() {
         {loading ? <p>Loading...</p> : 
           session ?
           <div>
-            <RecipesPage />
+            <RecipesPage userId={session.user.id}/>
             <button onClick={() => signOut()}>
             Sign Out </button>
           </div> : <AuthForm /> }

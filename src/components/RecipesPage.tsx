@@ -2,8 +2,13 @@ import { useState, useEffect } from "react";
 import { supabase } from "../lib/supabase";
 import type { Recipe } from "../types";
 import RecipeList from "./RecipeList";
+import RecipeForm from "./RecipeForm";
 
-function RecipesPage() {
+type RecipePageProps = {
+  userId: string;
+}
+
+function RecipesPage({ userId }: RecipePageProps) {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [errorMessage, setErrorMessage] = useState('');
   const [loading, setLoading] = useState(true);
@@ -19,8 +24,13 @@ function RecipesPage() {
     })
   }, []);
 
+  function addRecipe(newRecipe: Recipe) {
+    setRecipes((prev) => [newRecipe, ...prev])
+  };
+
   return (
     <>
+      <RecipeForm userId={userId} onRecipeAdded={addRecipe} />
       <RecipeList recipes={recipes} errorMessage={errorMessage} loading={loading} />
     </>
   )
