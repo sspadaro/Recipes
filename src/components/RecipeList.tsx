@@ -4,9 +4,11 @@ type RecipeListProps = {
   recipes: Recipe[]
   loading: boolean
   errorMessage: string
+  userId: string
+  onDelete: (recipeId: string) => void
 }
 
-function RecipeList({ recipes, loading, errorMessage }: RecipeListProps) {
+function RecipeList({ recipes, loading, errorMessage, userId, onDelete }: RecipeListProps) {
 
   function displayRecipes() {
     return (
@@ -17,6 +19,7 @@ function RecipeList({ recipes, loading, errorMessage }: RecipeListProps) {
             {recipe.description ? <p>{recipe.description}</p> : null}
             <p>Servings: {recipe.servings}</p>
             {recipe.cooking_time_minutes !== null ? <p>Cooking Time (Minutes): {recipe.cooking_time_minutes}</p> : null}
+            {recipe.user_id === userId ? <button onClick={() => onDelete(recipe.recipe_id)}>Delete</button> : null}
           </li>
         ))}
       </ul>

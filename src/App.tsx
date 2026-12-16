@@ -32,9 +32,7 @@ function App() {
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-        </div>
+      <section>
         <div>
           <h1>Recipe Organizer</h1>
         </div>
@@ -48,8 +46,6 @@ function App() {
         {errorMessage &&
           <p>{errorMessage}</p>}
       </section>
-
-      <div className="ticks"></div>
     </>
   )
 }

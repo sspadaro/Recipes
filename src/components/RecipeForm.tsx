@@ -70,7 +70,7 @@ function RecipeForm({ userId, onRecipeAdded }: RecipeFormProps) {
           setSaving(false);
         }
       })
-  }
+  };
 
   
   return (
